@@ -105,6 +105,20 @@ app.delete('/api/projects/:id', basicAuth, async (req, res) => {
         res.status(500).json({ error: 'Internal server error' });
     }
 })
+app.put('/api/projects/:id', basicAuth, async (req, res) => {
+    try{
+        const updatedProject = await Project.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        if (!updatedProject) {
+            return res.status(404).json({ error: 'Project not found' });
+        }
+        res.json(updatedProject);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+})
+
+
 let cachedRepos: unknown[] | null = null;
 let cachedAt = 0;
 const CACHE_TTL_MS = 60 * 60 * 1000; 
